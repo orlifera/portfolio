@@ -80,7 +80,7 @@ export default function Stepper({
       {...rest}
     >
       <div
-        className={`bg-card w-full rounded-xl border ${stepCircleContainerClassName}`}
+        className={`panel w-full ${stepCircleContainerClassName}`}
       >
         <div className={`${stepContainerClassName} flex w-full items-center p-6 sm:p-8`}>
           {stepsArray.map((_, index) => {
@@ -137,7 +137,7 @@ export default function Stepper({
               )}
               <button
                 onClick={isLastStep ? handleComplete : handleNext}
-                className="flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-[background-color,scale] duration-200 hover:bg-primary/88 active:scale-[0.97]"
+                className="flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-[background-color,scale] duration-200 hover:bg-primary/88 active:scale-[0.97]"
                 {...nextButtonProps}
               >
                 {isLastStep ? 'Complete' : nextButtonText}

@@ -11,8 +11,8 @@ import { obj } from "@/data";
 
 // The sections the depth gauge marks on its ruler, in dive order.
 const waypoints = [
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "experience", label: "Log" },
   { id: "contatti", label: "Contact" },
@@ -33,8 +33,8 @@ export default function Home() {
       />
       <Water>
         <Diver descendTo={obj.icon.key ? obj.icon.link : undefined} />
-        <About />
         <Projects />
+        <About />
         <Services />
         <Experience />
         <Contacts />

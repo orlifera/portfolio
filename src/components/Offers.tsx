@@ -53,17 +53,17 @@ export default function Offers() {
     <Tabs.Root value={tab} onValueChange={setTab}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h3 className="text-2xl font-bold sm:text-3xl">Offers</h3>
-        <Tabs.List aria-label="Offer type" className="inline-flex rounded-lg bg-secondary p-1">
+        <Tabs.List aria-label="Offer type" className="inline-flex rounded-full bg-secondary p-1">
           {tabs.map(({ value, label }) => (
             <Tabs.Trigger
               key={value}
               value={value}
-              className="relative h-10 rounded-md px-4 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[state=active]:text-signal-foreground"
+              className="relative h-10 rounded-full px-4 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[state=active]:text-signal-foreground"
             >
               {tab === value && (
                 <motion.span
                   layoutId="offer-tab"
-                  className="absolute inset-0 rounded-md bg-foreground"
+                  className="absolute inset-0 rounded-full bg-foreground"
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 />
               )}

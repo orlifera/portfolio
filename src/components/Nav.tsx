@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { name: "About", id: "about" },
   { name: "Projects", id: "projects" },
+  { name: "About", id: "about" },
   { name: "Services", id: "services" },
   { name: "Experience", id: "experience" },
 ];
@@ -19,6 +19,11 @@ const navItems = [
 const sectionIds = navItems.map((item) => item.id);
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+const pill = "glass [--tint:oklch(0.17_0.055_263/0.72)] pointer-events-auto flex h-12 items-center rounded-full";
+
+/** How far down the page you are, as a hairline along the bottom of a pill. */
+const progressLine = "pointer-events-none absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-signal";
 
 /** The section currently crossing the middle of the viewport, if any. */
 function useActiveSection(ids: string[]) {
@@ -84,13 +89,17 @@ export default function Nav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-nav px-3 pt-3 sm:px-6 sm:pt-4">
       <div
         className={cn(
-          "water nav-in pointer-events-auto relative mx-auto flex items-center justify-between gap-2 rounded-xl border bg-[oklch(0.17_0.055_263/0.92)] px-2 py-1.5 backdrop-blur-md transition-[max-width,box-shadow] duration-700 ease-out-expo sm:px-3 sm:py-2",
-          scrolled ? "max-w-4xl shadow-[0_12px_40px_-12px_oklch(0.05_0.03_265/0.7)]" : "max-w-6xl"
+          "water nav-in relative mx-auto flex items-center justify-between gap-2 transition-[max-width] duration-700 ease-out-expo",
+          scrolled ? "max-w-5xl" : "max-w-7xl"
         )}
       >
-        <Logo />
+        {/* Separate pills, like Cornice: the page shows, and stays clickable, in between. */}
+        <div className={cn(pill, "px-1.5 sm:px-2.5")}>
+          <Logo />
+          <motion.span aria-hidden style={{ scaleX: scrollYProgress }} className={cn(progressLine, "lg:hidden")} />
+        </div>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className={cn(pill, "hidden px-1 lg:flex")}>
           <ul className="flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
             {navItems.map((item) => (
               <li key={item.id}>
@@ -101,14 +110,14 @@ export default function Nav() {
                   onFocus={() => setHovered(item.id)}
                   onBlur={() => setHovered(null)}
                   className={cn(
-                    "relative block rounded-md px-4 py-2 text-sm font-medium transition-colors duration-300",
+                    "relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
                     active === item.id ? "text-signal" : "text-foreground"
                   )}
                 >
                   {lit === item.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-md bg-accent"
+                      className="absolute inset-0 rounded-full bg-foreground/15"
                       transition={{ duration: 0.4, ease }}
                     />
                   )}
@@ -117,10 +126,11 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <motion.span aria-hidden style={{ scaleX: scrollYProgress }} className={progressLine} />
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <DepthReadout className="mr-1 max-[359px]:hidden min-[1440px]:hidden" />
+        <div className={cn(pill, "gap-1 px-1.5")}>
+          <DepthReadout className="max-[359px]:hidden min-[1440px]:hidden" />
           <Button size="sm" className="group hidden sm:inline-flex" asChild>
             <Link href="/#contatti">
               Message me
@@ -141,13 +151,6 @@ export default function Nav() {
           </Button>
         </div>
 
-        {/* How far down the page you are, as a hairline along the bar. */}
-        <motion.span
-          aria-hidden
-          style={{ scaleX: scrollYProgress }}
-          className="pointer-events-none absolute inset-x-3 bottom-0 h-px origin-left bg-signal"
-        />
-
         <AnimatePresence>
           {isMenuOpen && (
             <motion.nav
@@ -157,7 +160,7 @@ export default function Nav() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
               transition={{ duration: 0.35, ease }}
-              className="absolute inset-x-0 top-full mt-2 rounded-xl border bg-[oklch(0.17_0.055_263)] p-3 shadow-xl lg:hidden"
+              className="glass pointer-events-auto absolute inset-x-0 top-full mt-2 rounded-[1.75rem] p-3 [--tint:oklch(0.17_0.055_263/0.78)] lg:hidden"
             >
               <ul className="flex flex-col">
                 {navItems.map((item, index) => (

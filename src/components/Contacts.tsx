@@ -96,7 +96,7 @@ export default function Contacts() {
                                     href={href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition-colors duration-200 hover:border-foreground/50 hover:bg-accent"
+                                    className="inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-200 hover:border-foreground/50 hover:bg-accent"
                                 >
                                     <Icon className="size-4" aria-hidden />
                                     {label}
@@ -106,7 +106,7 @@ export default function Contacts() {
                     </ul>
                 </div>
 
-                <form onSubmit={handleSubmit} className="min-w-0 rounded-xl border bg-card p-6 sm:p-8 lg:col-span-7">
+                <form onSubmit={handleSubmit} className="min-w-0 panel p-6 sm:p-8 lg:col-span-7">
                     <p className="text-muted-foreground">Feel free to reach out</p>
                     <h3 className="mt-1 text-2xl font-bold sm:text-3xl">Shoot me an Email</h3>
 
@@ -121,7 +121,7 @@ export default function Contacts() {
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input type="email" id="email" name="email" autoComplete="email" placeholder="Your Email" className={fieldClass} required />
+                            <Input type="email" id="email" name="email" autoComplete="email" spellCheck={false} placeholder="Your Email" className={fieldClass} required />
                         </div>
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="phone">

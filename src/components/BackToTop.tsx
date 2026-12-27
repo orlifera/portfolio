@@ -27,9 +27,9 @@ export default function BackToTop() {
                     className="water fixed bottom-4 right-4 z-gauge"
                 >
                     <Button
-                        variant="outline"
+                        variant="ghost"
                         onClick={scrollToTop}
-                        className="group h-11 bg-[oklch(0.17_0.055_263/0.92)] px-4 shadow-[0_8px_30px_-8px_oklch(0.05_0.03_265/0.8)] backdrop-blur-md hover:bg-[oklch(0.22_0.06_263)] has-[>svg]:px-4"
+                        className="glass group h-11 border-0 px-4 has-[>svg]:px-4"
                         aria-label="Back to the surface"
                     >
                         <ArrowUp className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5" />

@@ -29,8 +29,8 @@ export default function DepthReadout({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "inline-flex flex-col gap-0.5 font-mono text-[0.6875rem] leading-none tabular-nums transition-opacity duration-500",
-        submerged ? "opacity-100" : "opacity-0",
+        "inline-flex flex-col gap-0.5 font-mono text-[0.6875rem] leading-none tabular-nums overflow-hidden whitespace-nowrap transition-[opacity,max-width,margin] duration-500 ease-out-expo",
+        submerged ? "ml-2 mr-1 max-w-20 opacity-100" : "max-w-0 opacity-0",
         className
       )}
     >

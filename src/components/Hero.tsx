@@ -3,7 +3,7 @@
 import { useRef, useState, type CSSProperties } from "react"
 import Link from "next/link"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
-import { Download, Globe } from "lucide-react"
+import { Download } from "lucide-react"
 import { IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react"
 import { HeroType } from "@/types"
 import { Button } from "./ui/button"
@@ -12,7 +12,6 @@ import CVDownloadModal from "./CVDownloadModal"
 const socials = [
     { href: "https://instagram.com/oferazzani125", label: "Instagram", icon: IconBrandInstagram },
     { href: "https://www.linkedin.com/in/orlando-v-m-ferazzani/", label: "LinkedIn", icon: IconBrandLinkedin },
-    { href: "https://mltech.store", label: "ML Tech store", icon: Globe },
 ]
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties

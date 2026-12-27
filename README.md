@@ -4,7 +4,7 @@
 
 <h2>🚀 Demo</h2>
 
-[https://orlandoferazzani.netlify.app](https://orlandoferazzani.netlify.app)
+[https://orlandoferazzani.dev](https://orlandoferazzani.dev)
 
 <h2>🧐 Features</h2>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -67,6 +67,14 @@ export const metadata: Metadata = {
       "Fullstack Developer based in Padova, Italy. React, Next.js, TypeScript.",
     images: [`${BASE_URL}/opengraph-image`],
   },
+};
+
+// The sky at the top of the page, day and night.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eff8ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#02040f" },
+  ],
 };
 
 const jsonLd = {

@@ -56,7 +56,7 @@ export const obj: HeroType = {
     text: "My CV",
     link: "/CV_Eng.pdf"
   },
-  icon: { key: true, link: "#about" },
+  icon: { key: true, link: "#projects" },
   socials: true
 }
 
@@ -121,22 +121,70 @@ export const techLogos = [
 ]
 
 
+// Grouped by `layout` (scenes, then wide and phones, then small cards), in this order within
+// each group. The large group is laid out for two wide cards beside one phones card.
 export const projects: ProjectCardType[] = [
-  // {
-  //     title: "MLTech Store",
-  //     description: "E-commerce website made during my third year as a course project. It's the clone of my company's website, specializing in custom-built PCs and accessories.",
-  //     tags: ["NextJS", "TypeScript", "TailwindCSS", "Stripe", "Netlify"],
-  //     image: ["/mltech.png"],
-  //     githubLink: "https://github.com/orlifera/TecWeb",
-  //     wip: false,
-  // },
   {
-    title: "Playground",
-    description: "A web app I created to experiment with different things, like TicTacToe, a Kanban Board and a spotify widget.",
-    tags: ["React", "JavaScript", "CSS", "Netlify", "API", "Vite"],
-    image: ["/playground1-1.webp", "/playground1-2.webp", "/playground1-3.webp", "/playground1-4.webp"],
-    githubLink: "https://github.com/orlifera/TTT-Kanban",
-    demoLink: "https://orli-tictactoe-kanban.netlify.app/",
+    title: "Cornice",
+    description: "A menu bar replacement for my Mac, made of Liquid Glass pills: Spaces, weather, open pull requests, system stats and quick controls. It takes its colours from the wallpaper and passes them on to my terminal too.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    image: ["/cornice-wave.webp", "/cornice-fuji.webp", "/cornice-horatii.webp"],
+    githubLink: "https://github.com/orlifera/cornice",
+    demoLink: "https://cornice-app.netlify.app",
+    layout: "scene",
+    panel: "left",
+    wip: false,
+  },
+  {
+    title: "Vinyl",
+    description: "A turntable that lives on your desktop and plays along with Spotify or Apple Music. The album you're listening to shows up on the sleeve, and the record spins until you hit pause. I built it for the Mac, then for Windows and Fire TV.",
+    tags: ["Swift", "AppKit", "macOS", "C#", "Java"],
+    image: ["/vinyl-after-hours.webp", "/vinyl2.webp", "/vinyl3.webp"],
+    githubLink: "https://github.com/orlifera/vinyl",
+    demoLink: "https://vinyl-desktop.netlify.app",
+    layout: "scene",
+    panel: "right-top",
+    wip: false,
+  },
+  {
+    title: "Mensola",
+    description: "Italian for shelf. A second dock for the Mac, made of small live widgets: weather, to-dos, a focus timer, my GitHub reviews and more. Click a tile and it opens into a card.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS", "Supabase"],
+    image: ["/mensola-morning.webp", "/mensola-focus.webp", "/mensola-evening.webp"],
+    githubLink: "/no",
+    demoLink: "https://mensola.netlify.app",
+    layout: "scene",
+    panel: "left-raised",
+    wip: false,
+  },
+  {
+    title: "Parkito Website",
+    description: "Main website for the startup I'm currently working at. Parkito is a rising reality in the short-term rental industry. We are like AirBnB but for private parkings.",
+    tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI"],
+    image: ["/parkito-web.webp", "/parkito-web2.webp"],
+    githubLink: "/no",
+    demoLink: "https://parkito.app/",
+    layout: "wide",
+    wip: false,
+  },
+  {
+    title: "Parkito Host Dashboard",
+    description: "Host Dashboard for the startup I'm currently working at. This CRUD web application is only accessible for Hosts, users who rent their parking through our platform.",
+    tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI", "Supabase", "Auth", "CRUD"],
+    image: ["/parkito-dashboard.webp", "/parkito-dashboard2.webp"],
+    githubLink: "/no",
+    demoLink: "/no",
+    layout: "wide",
+    wip: false,
+  },
+  {
+    title: "Parkito App",
+    description: "Parkito's mobile app. This is the core of the Startup, the main product and where the magic happens.",
+    tags: ["React Native", "Uniwind", "Typescript", "TailwindCss", "Expo", "Supabase", "CRUD"],
+    image: ["/parkito-app.webp", "/parkito-app2.webp"],
+    githubLink: "/no",
+    demoLink: "https://parkito.onelink.me/86z0/bjekqlbd",
+    layout: "phones",
     wip: false,
   },
   {
@@ -156,67 +204,6 @@ export const projects: ProjectCardType[] = [
     githubLink: "https://github.com/orlifera/feeldive",
     demoLink: "https://feeldive.netlify.app",
     wip: true,
-  }, {
-    title: "Quote Generator",
-    description: "A simple PC Quote generator app that I personally use to create quotes for my clients.",
-    tags: ["React", "Typescript", "TailwindCSS", "Netlify"],
-    image: ["/quotegen1.webp", "/quotgen2.webp"],
-    githubLink: "https://github.com/orlifera/quotegen",
-    demoLink: "https://quotegenml.netlify.app/",
-    wip: true,
-  },
-  {
-    title: "Parkito Website",
-    description: "Main website for the startup I'm currently working at. Parkito is a rising reality in the short-term rental industry. We are like AirBnB but for private parkings.",
-    tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI"],
-    image: ["/parkito-web.webp", "/parkito-web2.webp"],
-    githubLink: "/no",
-    demoLink: "https://parkito.app/",
-    wip: false,
-  },
-  {
-    title: "Parkito Host Dashboard",
-    description: "Host Dashboard for the startup I'm currently working at. This CRUD web application is only accessible for Hosts, users who rent their parking through our platform.",
-    tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI", "Supabase", "Auth", "CRUD"],
-    image: ["/parkito-dashboard.webp", "/parkito-dashboard2.webp"],
-    githubLink: "/no",
-    demoLink: "/no",
-    wip: false,
-  },
-  {
-    title: "Parkito App",
-    description: "Parkito's mobile app. This is the core of the Startup, the main product and where the magic happens.",
-    tags: ["React Native", "Uniwind", "Typescript", "TailwindCss", "Expo", "Supabase", "CRUD"],
-    image: ["/parkito-app.webp", "/parkito-app2.webp"],
-    githubLink: "/no",
-    demoLink: "https://parkito.onelink.me/86z0/bjekqlbd",
-    wip: false,
-  },
-  {
-    title: "Cornice",
-    description: "A menu bar replacement for my Mac, made of Liquid Glass pills: Spaces, weather, open pull requests, system stats and quick controls. It takes its colours from the wallpaper and passes them on to my terminal too.",
-    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
-    image: ["/cornice1.webp", "/cornice2.webp", "/cornice3.webp"],
-    githubLink: "https://github.com/orlifera/cornice",
-    wip: false,
-  },
-  {
-    title: "Mensola",
-    description: "Italian for shelf. A second dock for the Mac, made of small live widgets: weather, to-dos, a focus timer, my GitHub reviews and more. Click a tile and it opens into a card.",
-    tags: ["Swift", "SwiftUI", "AppKit", "macOS", "Supabase"],
-    image: ["/mensola1.webp", "/mensola2.webp", "/mensola3.webp"],
-    githubLink: "/no",
-    demoLink: "https://mensola-for-friends.netlify.app",
-    wip: false,
-  },
-  {
-    title: "Vinyl",
-    description: "A turntable that lives on your desktop and plays along with Spotify or Apple Music. The album you're listening to shows up on the sleeve, and the record spins until you hit pause. I built it for the Mac, then for Windows and Fire TV.",
-    tags: ["Swift", "AppKit", "macOS", "C#", "Java"],
-    image: ["/vinyl1.webp", "/vinyl2.webp", "/vinyl3.webp"],
-    githubLink: "https://github.com/orlifera/vinyl",
-    demoLink: "https://vinyl-for-friends.netlify.app",
-    wip: false,
   },
   {
     title: "GitHub Profile",
@@ -225,7 +212,7 @@ export const projects: ProjectCardType[] = [
     image: ["/github.webp"],
     githubLink: "https://github.com/orlifera",
     wip: false,
-  }
+  },
 ];
 
 

@@ -11,15 +11,15 @@ export default function Diver({ descendTo }: { descendTo?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-36, 72]);
-  const scale = useTransform(scrollYProgress, [0.45, 1], reduceMotion ? [1, 1] : [1, 0.93]);
+  const y = useTransform(scrollYProgress, [0, 1], [-36, 72]);
+  const scale = useTransform(scrollYProgress, [0.45, 1], [1, 0.93]);
   const opacity = useTransform(scrollYProgress, [0.6, 1], reduceMotion ? [1, 1] : [1, 0.4]);
 
   return (
     <div ref={ref} className="relative mx-auto w-(--diver-w)">
       {/* Clipped at the waterline, so the photo never rises into the air. */}
       <div className="overflow-hidden">
-        <motion.div style={{ y, scale, opacity }} className="relative -mt-[calc(var(--diver-h)*0.1)]">
+        <motion.div style={{ y, scale, opacity }} className="relative -mt-[calc(var(--diver-h)*0.1)] motion-reduce:transform-none!">
           <Image
             src={diver}
             alt="Orlando scuba diving in open blue water, throwing two shaka signs at the camera"
