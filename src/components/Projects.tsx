@@ -20,7 +20,7 @@ export default function Projects() {
               as='li'
               key={project.title}
               index={index % 3}
-              // Nine cards: the odd one out sits in the middle when there are two columns.
+              // An odd number of cards: the last one out sits in the middle when there are two columns.
               className='min-w-0 md:max-xl:last:odd:col-span-2 md:max-xl:last:odd:mx-auto md:max-xl:last:odd:w-[calc(50%-0.75rem)]'
             >
               <ProjectCard {...project} />
