@@ -9,7 +9,7 @@ type SectionHeaderProps = {
   className?: string;
 };
 
-/** The title rises out of a mask and settles to its depth's width as it scrolls in. */
+/** The title rises out of a mask and settles as it scrolls in. */
 export default function SectionHeader({ lead, title, className }: SectionHeaderProps) {
   return (
     <Reveal as="header" kind="title" className={cn("max-w-3xl", className)}>

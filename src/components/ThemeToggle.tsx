@@ -4,11 +4,10 @@ import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const subscribe = () => () => { };
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className }: { className?: string }) {
     const { resolvedTheme, setTheme } = useTheme();
     // The theme is only known on the client; render a stable placeholder until then.
     const mounted = useSyncExternalStore(subscribe, () => true, () => false);
@@ -44,13 +43,14 @@ export default function ThemeToggle() {
     };
 
     return (
-        <Button
-            variant="ghost"
-            size="icon"
+        <button
+            type="button"
             onClick={toggle}
-            aria-label={mounted ? `Switch to a ${next === "dark" ? "night" : "day"} dive` : "Toggle theme"}
+            className={className}
+            aria-label={mounted ? `Switch to ${next} mode` : "Switch between light and dark"}
         >
-            {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
-        </Button>
+            {isDark ? <Moon aria-hidden className="size-5" /> : <Sun aria-hidden className="size-5" />}
+            <small>{isDark ? "Dark" : "Light"}</small>
+        </button>
     );
 }

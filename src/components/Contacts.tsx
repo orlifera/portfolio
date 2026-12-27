@@ -62,9 +62,9 @@ export default function Contacts() {
     };
 
     return (
-        <section id="contatti" data-depth="5" className="pb-[clamp(4rem,9vw,7rem)] pt-[clamp(4.5rem,11vw,9rem)]">
-            <div className="shell grid gap-x-16 gap-y-14 lg:grid-cols-12">
-                <div className="min-w-0 lg:col-span-5">
+        <section id="contatti" className="gallery [--picture:url(/look/vinyl.webp)]">
+            <div className="shell relative grid gap-4 py-[clamp(4rem,9vw,8rem)] lg:grid-cols-12">
+                <div data-lens className="glass min-w-0 rounded-[2rem] p-6 sm:p-8 lg:col-span-5">
                     <SectionHeader lead="I promise I'll be quick" title="Get in touch" />
 
                     <ul className="mt-10 border-t">
@@ -106,9 +106,9 @@ export default function Contacts() {
                     </ul>
                 </div>
 
-                <form onSubmit={handleSubmit} className="min-w-0 panel p-6 sm:p-8 lg:col-span-7">
+                <form data-lens onSubmit={handleSubmit} className="glass min-w-0 rounded-[2rem] p-6 sm:p-8 lg:col-span-7">
                     <p className="text-muted-foreground">Feel free to reach out</p>
-                    <h3 className="mt-1 text-2xl font-bold sm:text-3xl">Shoot me an Email</h3>
+                    <h3 className="mt-1 display text-3xl sm:text-4xl">Shoot me an Email</h3>
 
                     <div className="mt-8 grid gap-5 sm:grid-cols-2">
                         <div className="flex flex-col gap-2">

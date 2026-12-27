@@ -32,10 +32,8 @@ export type ProjectCardType = {
   tags: string[];
   githubLink?: string;
   demoLink?: string;
-  /** scene: full width, the first screenshots people see. wide and phones: large cards. Default: small card. */
-  layout?: "scene" | "wide" | "phones";
-  /** Which side of a scene the text sits on. "left-raised" keeps the bottom edge of the image clear. */
-  panel?: "left" | "right-top" | "left-raised";
+  /** The screenshots are portrait phone screens: show two side by side. */
+  phones?: boolean;
   wip: boolean;
 };
 

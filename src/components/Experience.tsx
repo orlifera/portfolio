@@ -24,11 +24,11 @@ function LogEntry({ entry }: { entry: experienceType }) {
         data-logged={logged}
         className={cn(
           "log-marker absolute left-0 top-1.5 size-[15px] rounded-full border-2 transition-[background-color,border-color,scale] duration-500 ease-out-expo md:left-[12rem]",
-          logged ? "scale-100 border-signal bg-signal" : "scale-75 border-foreground/40 bg-abyss"
+          logged ? "scale-100 border-signal bg-signal" : "scale-75 border-foreground/40 bg-background"
         )}
       />
 
-      <p className="font-mono text-sm text-muted-foreground md:pr-2 md:pt-0.5 md:text-right">{entry.year}</p>
+      <p className="text-sm font-medium text-muted-foreground md:pr-2 md:pt-0.5 md:text-right">{entry.year}</p>
 
       <div
         className={cn(
@@ -42,7 +42,7 @@ function LogEntry({ entry }: { entry: experienceType }) {
             <p className="mt-2 font-semibold text-foreground/85">{entry.company}</p>
           </div>
           {entry.image && (
-            // Logos sit on white so dark wordmarks stay legible underwater.
+            // Logos sit on white so dark wordmarks stay legible on a dark ground.
             <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border bg-white sm:size-20">
               <Image
                 src={entry.image}
@@ -74,7 +74,7 @@ export default function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 160, damping: 34, mass: 0.4 })
 
   return (
-    <section id="experience" data-depth="4" className="py-[clamp(4.5rem,11vw,9rem)]">
+    <section id="experience" className="py-[clamp(4.5rem,11vw,9rem)]">
       <div className="shell">
         <SectionHeader title="Orlando's Changelog" />
         <p className="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">

@@ -6,7 +6,6 @@ import { Tabs } from "radix-ui"
 import { motion } from "motion/react"
 import { Check } from "lucide-react"
 import CountUp from "./CountUp"
-import TorchCard from "./TorchCard"
 import { Button } from "./ui/button"
 import { mobileOffers, offers } from "@/data"
 import { OfferCardType } from "@/types"
@@ -20,11 +19,11 @@ function OfferCard({ offer, index }: { offer: OfferCardType; index: number }) {
   const [, from, amount] = offer.price?.match(/^(From )?(.*)$/) ?? []
 
   return (
-    <TorchCard className="rise-in flex h-full flex-col p-6 sm:p-7" style={{ "--i": index } as CSSProperties}>
-      <h4 className="text-xl font-bold">{offer.title}</h4>
+    <div data-lens className="glass lift rise-in rounded-[2rem] flex h-full flex-col p-6 sm:p-7" style={{ "--i": index } as CSSProperties}>
+      <h4 className="display text-3xl">{offer.title}</h4>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:min-h-[2.85rem]">{offer.description}</p>
 
-      <p className="mt-6 font-mono text-3xl font-semibold tabular-nums">
+      <p className="mt-6 text-4xl font-bold tabular-nums">
         {from && <span className="mr-2 text-sm font-normal text-muted-foreground">From</span>}
         {amount ? <CountUp value={amount} /> : <span className="text-xl">On request</span>}
       </p>
@@ -42,7 +41,7 @@ function OfferCard({ offer, index }: { offer: OfferCardType; index: number }) {
       <Button variant="outline" className="mt-8 h-11 w-full" asChild>
         <Link href="#contatti">Let&apos;s chat</Link>
       </Button>
-    </TorchCard>
+    </div>
   )
 }
 
@@ -51,8 +50,8 @@ export default function Offers() {
 
   return (
     <Tabs.Root value={tab} onValueChange={setTab}>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h3 className="text-2xl font-bold sm:text-3xl">Offers</h3>
+      <div data-lens className="glass flex flex-wrap items-center justify-between gap-4 rounded-[2rem] p-5 sm:px-8 sm:py-6">
+        <h3 className="display text-4xl sm:text-5xl">Offers</h3>
         <Tabs.List aria-label="Offer type" className="inline-flex rounded-full bg-secondary p-1">
           {tabs.map(({ value, label }) => (
             <Tabs.Trigger
@@ -76,8 +75,8 @@ export default function Offers() {
       </div>
 
       {tabs.map(({ value, offers }) => (
-        <Tabs.Content key={value} value={value} className="mt-8 rounded-xl">
-          <ul className="grid gap-5 md:grid-cols-3">
+        <Tabs.Content key={value} value={value} className="mt-4 rounded-[2rem]">
+          <ul className="grid gap-4 md:grid-cols-3">
             {offers.map((offer, index) => (
               <li key={offer.title}>
                 <OfferCard offer={offer} index={index} />
@@ -87,7 +86,7 @@ export default function Offers() {
         </Tabs.Content>
       ))}
 
-      <div className="mt-12 flex flex-col items-start gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <div data-lens className="glass mt-4 flex flex-col items-start gap-4 rounded-[2rem] p-6 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-lg font-semibold">Didn&apos;t find what you were looking for? Just shoot me a text!</p>
         <Button size="lg" asChild>
           <Link href="#contatti">Let&apos;s chat</Link>

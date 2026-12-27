@@ -4,14 +4,41 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { ProjectCardType } from '@/types'
 import { ProjectLinks, ProjectTags, WipBadge } from '@/components/ProjectDetails'
-import TorchCard from '@/components/TorchCard'
 import { Carousel, CarouselContent, CarouselNext, CarouselItem, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel'
 import { cn } from '@/lib/utils'
 
 const arrowClass =
-  'glass absolute size-11 border-0 bg-(--tint) text-foreground transition-opacity duration-300 hover:bg-(--tint) hover:text-foreground [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/media:opacity-100 [@media(hover:hover)]:group-focus-within/media:opacity-100'
+  'glass absolute top-[42%] size-11 border-0 bg-(--tint) text-foreground transition-opacity duration-300 hover:bg-(--tint) hover:text-foreground [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:group-focus-within/card:opacity-100'
 
-function Screenshots({ image, title, wide }: { image: string[]; title: string; wide: boolean }) {
+const sizes = '(min-width: 1280px) 440px, (min-width: 768px) 48vw, 96vw'
+
+/** Portrait app screens, side by side in the same frame as everyone else's screenshots. */
+function Phones({ image, title }: { image: string[]; title: string }) {
+  return (
+    <div className="flex aspect-16/10 items-start justify-center gap-[6%] overflow-hidden pt-[6%]">
+      {image.slice(0, 2).map((src, index) => (
+        <Image
+          key={src}
+          src={src}
+          width={1170}
+          height={2532}
+          sizes="200px"
+          alt={`${title} screenshot ${index + 1}`}
+          className={cn(
+            'h-auto w-[34%] rounded-[1.1rem] border border-white/25 shadow-[0_20px_40px_-12px_rgb(0_0_0/0.7)] transition-[translate] duration-700 ease-out-expo',
+            index ? 'mt-[7%] group-hover/card:-translate-y-2' : 'group-hover/card:translate-y-2'
+          )}
+        />
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Every project gets the same card: its own screenshot on top, the same picture
+ * blurred as the ground, and the words on a sheet of glass that overlaps both.
+ */
+export default function ProjectCard({ image, title, description, tags, githubLink, demoLink, phones, wip }: ProjectCardType) {
   const [api, setApi] = useState<CarouselApi>()
   const [slide, setSlide] = useState(0)
 
@@ -23,83 +50,53 @@ function Screenshots({ image, title, wide }: { image: string[]; title: string; w
   }, [api])
 
   return (
-    <Carousel className="group/media relative" opts={{ loop: true }} setApi={setApi} aria-label={`${title} screenshots`}>
-      <CarouselContent className="ml-0">
-        {image.map((src, index) => (
-          <CarouselItem
-            key={src}
-            aria-label={`${index + 1} of ${image.length}`}
-            aria-hidden={index !== slide}
-            className={cn('torch-media relative overflow-hidden bg-abyss/50 pl-0', wide ? 'aspect-[1.9]' : 'aspect-16/10')}
-          >
-            <Image
-              src={src}
-              fill
-              sizes={wide ? '(min-width: 1024px) 640px, 92vw' : '(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw'}
-              alt={`${title} screenshot ${index + 1}`}
-              className="object-cover object-top"
-            />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
+    <article
+      aria-label={title}
+      className="lift group/card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] shadow-[0_24px_60px_-28px_rgb(0_0_0/0.65)]"
+    >
+      <Image src={image[slide]} alt="" fill sizes="200px" className="-z-10 scale-150 object-cover blur-2xl saturate-150" />
 
-      {image.length > 1 && (
-        <>
-          <CarouselPrevious variant="ghost" className={cn(arrowClass, 'left-3')} />
-          <CarouselNext variant="ghost" className={cn(arrowClass, 'right-3')} />
-          <p aria-hidden className="glass absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-xs tabular-nums">
-            {slide + 1} / {image.length}
-          </p>
-        </>
-      )}
-    </Carousel>
-  )
-}
-
-/** Portrait app screens, side by side on a phone and overlapping where the card is tall. */
-function Phones({ image, title }: { image: string[]; title: string }) {
-  return (
-    <div className="relative aspect-[5/6] overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[34rem] lg:flex-1">
-      {image.slice(0, 2).map((src, index) => (
-        <Image
-          key={src}
-          src={src}
-          width={1170}
-          height={2532}
-          sizes="(min-width: 1024px) 260px, 45vw"
-          alt={`${title} screenshot ${index + 1}`}
-          className={cn(
-            'absolute h-auto w-[43%] rounded-[1.5rem] border border-foreground/20 shadow-[0_24px_50px_-16px_oklch(0.05_0.03_265/0.9)] transition-[translate] duration-700 ease-out-expo sm:w-[34%] lg:w-[56%]',
-            index === 0
-              ? 'left-[5%] top-6 sm:left-[13%] lg:left-[6%] lg:group-hover/phones:-translate-y-2'
-              : 'right-[5%] top-14 sm:right-[13%] lg:bottom-6 lg:right-[6%] lg:top-auto lg:group-hover/phones:translate-y-2'
+      {phones ? <Phones image={image} title={title} /> : (
+        <Carousel opts={{ loop: true }} setApi={setApi} aria-label={`${title} screenshots`}>
+          <CarouselContent className="ml-0">
+            {image.map((src, index) => (
+              <CarouselItem
+                key={src}
+                aria-label={`${index + 1} of ${image.length}`}
+                aria-hidden={index !== slide}
+                className="relative aspect-16/10 overflow-hidden pl-0"
+              >
+                <Image
+                  src={src}
+                  fill
+                  sizes={sizes}
+                  alt={`${title} screenshot ${index + 1}`}
+                  className="object-cover object-top transition-[scale] duration-900 ease-out-expo group-hover/card:scale-[1.04]"
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          {image.length > 1 && (
+            <>
+              <CarouselPrevious variant="ghost" className={cn(arrowClass, 'left-3')} />
+              <CarouselNext variant="ghost" className={cn(arrowClass, 'right-3')} />
+              <p aria-hidden className="glass absolute! right-3 top-3 rounded-full px-2.5 py-1 text-xs tabular-nums">
+                {slide + 1} / {image.length}
+              </p>
+            </>
           )}
-        />
-      ))}
-    </div>
-  )
-}
+        </Carousel>
+      )}
 
-export default function ProjectCard(
-  { image, title, description, tags, githubLink, demoLink, layout, wip }: ProjectCardType
-) {
-  const large = layout === 'wide' || layout === 'phones'
-
-  return (
-    <TorchCard className={cn('flex h-full flex-col', layout === 'phones' && 'group/phones')}>
-      {layout === 'phones'
-        ? <Phones image={image} title={title} />
-        : <Screenshots image={image} title={title} wide={layout === 'wide'} />}
-
-      <div className={cn('flex flex-col gap-4 p-5 sm:p-7', layout !== 'phones' && 'flex-1')}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <h3 translate="no" className={cn('font-bold leading-tight', large ? 'text-2xl sm:text-3xl' : 'text-xl')}>{title}</h3>
+      <div data-lens className="glass [--tint:rgb(22_20_18/0.42)] m-2.5 -mt-10 flex flex-1 flex-col gap-4 rounded-[1.5rem] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 translate="no" className="display text-3xl">{title}</h3>
           {wip && <WipBadge />}
         </div>
-        <p className={cn('leading-relaxed text-muted-foreground', !large && 'text-sm')}>{description}</p>
+        <p className="text-[0.9375rem] leading-relaxed text-foreground">{description}</p>
         <ProjectTags tags={tags} />
-        <ProjectLinks title={title} githubLink={githubLink} demoLink={demoLink} className="mt-auto pt-2" />
+        <ProjectLinks title={title} githubLink={githubLink} demoLink={demoLink} className="mt-auto pt-1" />
       </div>
-    </TorchCard>
+    </article>
   )
 }

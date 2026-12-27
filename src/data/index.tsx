@@ -121,8 +121,7 @@ export const techLogos = [
 ]
 
 
-// Grouped by `layout` (scenes, then wide and phones, then small cards), in this order within
-// each group. The large group is laid out for two wide cards beside one phones card.
+// Shown in this order, three to a row on a wide screen.
 export const projects: ProjectCardType[] = [
   {
     title: "Cornice",
@@ -131,8 +130,6 @@ export const projects: ProjectCardType[] = [
     image: ["/cornice-wave.webp", "/cornice-fuji.webp", "/cornice-horatii.webp"],
     githubLink: "https://github.com/orlifera/cornice",
     demoLink: "https://cornice-app.netlify.app",
-    layout: "scene",
-    panel: "left",
     wip: false,
   },
   {
@@ -142,8 +139,6 @@ export const projects: ProjectCardType[] = [
     image: ["/vinyl-after-hours.webp", "/vinyl2.webp", "/vinyl3.webp"],
     githubLink: "https://github.com/orlifera/vinyl",
     demoLink: "https://vinyl-desktop.netlify.app",
-    layout: "scene",
-    panel: "right-top",
     wip: false,
   },
   {
@@ -153,8 +148,6 @@ export const projects: ProjectCardType[] = [
     image: ["/mensola-morning.webp", "/mensola-focus.webp", "/mensola-evening.webp"],
     githubLink: "/no",
     demoLink: "https://mensola.netlify.app",
-    layout: "scene",
-    panel: "left-raised",
     wip: false,
   },
   {
@@ -164,7 +157,6 @@ export const projects: ProjectCardType[] = [
     image: ["/parkito-web.webp", "/parkito-web2.webp"],
     githubLink: "/no",
     demoLink: "https://parkito.app/",
-    layout: "wide",
     wip: false,
   },
   {
@@ -174,7 +166,6 @@ export const projects: ProjectCardType[] = [
     image: ["/parkito-dashboard.webp", "/parkito-dashboard2.webp"],
     githubLink: "/no",
     demoLink: "/no",
-    layout: "wide",
     wip: false,
   },
   {
@@ -184,7 +175,7 @@ export const projects: ProjectCardType[] = [
     image: ["/parkito-app.webp", "/parkito-app2.webp"],
     githubLink: "/no",
     demoLink: "https://parkito.onelink.me/86z0/bjekqlbd",
-    layout: "phones",
+    phones: true,
     wip: false,
   },
   {
@@ -209,7 +200,7 @@ export const projects: ProjectCardType[] = [
     title: "GitHub Profile",
     description: "Visit my GitHub profile to see more projects and code samples.",
     tags: ["GitHub", "Projects", "Code"],
-    image: ["/github.webp"],
+    image: ["/look/github.webp"],
     githubLink: "https://github.com/orlifera",
     wip: false,
   },

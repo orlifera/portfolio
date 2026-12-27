@@ -9,7 +9,7 @@ import { cards, techLogos } from '@/data/'
 
 export default function About() {
   return (
-    <section id='about' data-depth='2' className='pb-[clamp(4rem,9vw,7rem)] pt-[clamp(3.5rem,8vw,6rem)]'>
+    <section id='about' className='pb-[clamp(4rem,9vw,7rem)] pt-[clamp(3.5rem,8vw,6rem)]'>
       {/* Phones read the heading first; from lg up the portrait takes the left column. */}
       <div className='shell grid gap-x-16 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]'>
         <SectionHeader lead="Get to know me" title="About me" className='lg:col-span-7 lg:col-start-6' />
@@ -21,7 +21,7 @@ export default function About() {
             width={720}
             height={960}
             sizes="(min-width: 1024px) 420px, 92vw"
-            className='mx-auto aspect-3/4 w-full max-w-md rounded-xl object-cover lg:sticky lg:top-28'
+            className='mx-auto aspect-3/4 w-full max-w-md rounded-[1.65rem] object-cover lg:sticky lg:top-28'
           />
         </Reveal>
 
@@ -40,7 +40,7 @@ export default function About() {
                   {card.icon}
                 </span>
                 <div>
-                  <h3 className='text-lg font-bold'>{card.title}</h3>
+                  <h3 className='display text-2xl'>{card.title}</h3>
                   <p className='mt-1 text-muted-foreground'>{card.description}</p>
                   <div className='mt-3 flex flex-wrap gap-2'>
                     {card.tags.map((tag) => (

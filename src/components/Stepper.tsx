@@ -80,7 +80,7 @@ export default function Stepper({
       {...rest}
     >
       <div
-        className={`panel w-full ${stepCircleContainerClassName}`}
+        className={`glass h-full w-full rounded-[2rem] ${stepCircleContainerClassName}`}
       >
         <div className={`${stepContainerClassName} flex w-full items-center p-6 sm:p-8`}>
           {stepsArray.map((_, index) => {

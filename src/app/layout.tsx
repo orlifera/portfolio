@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Marcellus } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
-import Nav from "@/components/Nav";
+import Shelf from "@/components/Shelf";
+import GlassLens from "@/components/GlassLens";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
-import BackToTop from "@/components/BackToTop";
 
-// Archivo carries a width axis: headings narrow with depth (see globals.css).
-const archivo = Archivo({
-  variable: "--font-archivo",
+// The lettering of Cornice, Vinyl and Mensola. Everything else is set in the system font.
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "400",
 });
 
 const geistMono = Geist_Mono({
@@ -69,11 +69,11 @@ export const metadata: Metadata = {
   },
 };
 
-// The sky at the top of the page, day and night.
+// The ground colour of the first picture, light and dark.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eff8ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#02040f" },
+    { media: "(prefers-color-scheme: light)", color: "#e8ede6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d2822" },
   ],
 };
 
@@ -130,7 +130,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${archivo.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${marcellus.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -143,11 +143,11 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <Shelf />
+          <GlassLens />
           <Toaster richColors position="top-center" />
-          <BackToTop />
         </ThemeProvider>
       </body>
     </html>
