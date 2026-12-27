@@ -11,7 +11,8 @@ import {
   SiFirebase,
   SiStripe,
   SiExpo,
-  SiSupabase
+  SiSupabase,
+  SiSwift
 } from "react-icons/si";
 import { VscVscodeInsiders } from "react-icons/vsc";
 import { ProjectCardType } from "@/types";
@@ -192,6 +193,32 @@ export const projects: ProjectCardType[] = [
     wip: false,
   },
   {
+    title: "Cornice",
+    description: "A menu bar replacement for my Mac, made of Liquid Glass pills: Spaces, weather, open pull requests, system stats and quick controls. It takes its colours from the wallpaper and passes them on to my terminal too.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    image: ["/cornice1.webp", "/cornice2.webp", "/cornice3.webp"],
+    githubLink: "https://github.com/orlifera/cornice",
+    wip: false,
+  },
+  {
+    title: "Mensola",
+    description: "Italian for shelf. A second dock for the Mac, made of small live widgets: weather, to-dos, a focus timer, my GitHub reviews and more. Click a tile and it opens into a card.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS", "Supabase"],
+    image: ["/mensola1.webp", "/mensola2.webp", "/mensola3.webp"],
+    githubLink: "/no",
+    demoLink: "https://mensola-for-friends.netlify.app",
+    wip: false,
+  },
+  {
+    title: "Vinyl",
+    description: "A turntable that lives on your desktop and plays along with Spotify or Apple Music. The album you're listening to shows up on the sleeve, and the record spins until you hit pause. I built it for the Mac, then for Windows and Fire TV.",
+    tags: ["Swift", "AppKit", "macOS", "C#", "Java"],
+    image: ["/vinyl1.webp", "/vinyl2.webp", "/vinyl3.webp"],
+    githubLink: "https://github.com/orlifera/vinyl",
+    demoLink: "https://vinyl-for-friends.netlify.app",
+    wip: false,
+  },
+  {
     title: "GitHub Profile",
     description: "Visit my GitHub profile to see more projects and code samples.",
     tags: ["GitHub", "Projects", "Code"],
@@ -317,6 +344,7 @@ export const iconMap: Record<string, JSX.Element> = {
   expo: <SiExpo />,
   supabase: <SiSupabase />,
   uniwind: <SiTailwindcss />,
+  swift: <SiSwift />,
 
 };
 
