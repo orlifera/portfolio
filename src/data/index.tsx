@@ -82,6 +82,9 @@ export const techLogos = [
     node: <SiTypescript />, title: "TypeScript", href: "https://www.typescriptlang.org"
   },
   {
+    node: <SiSwift />, title: "Swift", href: "https://www.swift.org"
+  },
+  {
     node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com"
   },
   { node: <SiHtml5 />, title: "HTML", href: "" },
@@ -146,7 +149,7 @@ export const projects: ProjectCardType[] = [
     description: "Italian for shelf. A second dock for the Mac, made of small live widgets: weather, to-dos, a focus timer, my GitHub reviews and more. Click a tile and it opens into a card.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS", "Supabase"],
     image: ["/mensola-morning.webp", "/mensola-focus.webp", "/mensola-evening.webp"],
-    githubLink: "/no",
+    githubLink: "https://github.com/orlifera/mensola",
     demoLink: "https://mensola.netlify.app",
     wip: false,
   },
