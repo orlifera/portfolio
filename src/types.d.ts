@@ -36,6 +36,8 @@ export type ProjectCardType = {
   phones?: boolean;
   wip: boolean;
   group: ProjectGroup;
+  /** Filled in from the latest release: see lib/versions. */
+  version?: string;
 };
 
 /** The Mac apps live in the room, see Room.tsx. */

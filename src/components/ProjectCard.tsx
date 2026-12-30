@@ -38,7 +38,7 @@ function Phones({ image, title }: { image: string[]; title: string }) {
  * Every project gets the same card: its own screenshot on top, the same picture
  * blurred as the ground, and the words on a sheet of glass that overlaps both.
  */
-export default function ProjectCard({ image, title, description, tags, githubLink, demoLink, phones, wip }: ProjectCardType) {
+export default function ProjectCard({ image, title, description, tags, githubLink, demoLink, phones, wip, version }: ProjectCardType) {
   const [api, setApi] = useState<CarouselApi>()
   const [slide, setSlide] = useState(0)
 
@@ -91,6 +91,11 @@ export default function ProjectCard({ image, title, description, tags, githubLin
       <div data-lens className="glass [--tint:rgb(22_20_18/0.42)] m-2.5 -mt-10 flex flex-1 flex-col gap-4 rounded-[1.5rem] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h4 translate="no" className="display text-3xl">{title}</h4>
+          {version && (
+            <p className="rounded-full border border-foreground/30 px-2.5 py-1 text-xs font-medium tabular-nums">
+              <span className="sr-only">Version </span><span aria-hidden>v</span>{version}
+            </p>
+          )}
           {wip && <WipBadge />}
         </div>
         <p className="text-[0.9375rem] leading-relaxed text-foreground">{description}</p>

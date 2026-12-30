@@ -1,11 +1,13 @@
-import { projectGroups, projects } from '@/data/';
+import { projectGroups, projects as all } from '@/data/';
+import { withVersions } from '@/lib/versions';
 import HonestWork from './HonestWork';
 import ProjectCard from './ProjectCard';
 import Reveal from './Reveal';
 import Room from './Room';
 import SectionHeader from './SectionHeader';
 
-export default function Projects() {
+export default async function Projects() {
+  const projects = await withVersions(all);
   return (
     <section id='projects' className='py-[clamp(4rem,9vw,7rem)]'>
       <div className='mx-auto w-[min(100%-1.5rem,84rem)] lg:w-[min(100%-5rem,84rem)]'>
