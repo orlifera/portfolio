@@ -15,7 +15,7 @@ import {
   SiSwift
 } from "react-icons/si";
 import { VscVscodeInsiders } from "react-icons/vsc";
-import { ProjectCardType } from "@/types";
+import { ProjectCardType, ProjectGroup } from "@/types";
 import { JSX } from "react";
 import { TbBrandReactNative, TbScubaDiving } from "react-icons/tb";
 
@@ -128,6 +128,7 @@ export const techLogos = [
 export const projects: ProjectCardType[] = [
   {
     title: "Cornice",
+    group: "mac",
     description: "A menu bar replacement for my Mac, made of Liquid Glass pills: Spaces, weather, open pull requests, system stats and quick controls. It takes its colours from the wallpaper and passes them on to my terminal too.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/cornice-wave.webp", "/cornice-fuji.webp", "/cornice-horatii.webp"],
@@ -137,6 +138,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Vinyl",
+    group: "mac",
     description: "A turntable that lives on your desktop and plays along with Spotify or Apple Music. The album you're listening to shows up on the sleeve, and the record spins until you hit pause. I built it for the Mac, then for Windows and Fire TV.",
     tags: ["Swift", "AppKit", "macOS", "C#", "Java"],
     image: ["/vinyl-after-hours.webp", "/vinyl2.webp", "/vinyl3.webp"],
@@ -146,6 +148,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Mensola",
+    group: "mac",
     description: "Italian for shelf. A second dock for the Mac, made of small live widgets: weather, to-dos, a focus timer, my GitHub reviews and more. Click a tile and it opens into a card.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS", "Supabase"],
     image: ["/mensola-morning.webp", "/mensola-focus.webp", "/mensola-evening.webp"],
@@ -155,6 +158,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Parkito Website",
+    group: "parkito",
     description: "Main website for the startup I'm currently working at. Parkito is a rising reality in the short-term rental industry. We are like AirBnB but for private parkings.",
     tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI"],
     image: ["/parkito-web.webp", "/parkito-web2.webp"],
@@ -164,6 +168,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Parkito Host Dashboard",
+    group: "parkito",
     description: "Host Dashboard for the startup I'm currently working at. This CRUD web application is only accessible for Hosts, users who rent their parking through our platform.",
     tags: ["NextJS", "Typescript", "TailwindCSS", "Netlify", "ShadcnUI", "Supabase", "Auth", "CRUD"],
     image: ["/parkito-dashboard.webp", "/parkito-dashboard2.webp"],
@@ -173,6 +178,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Parkito App",
+    group: "parkito",
     description: "Parkito's mobile app. This is the core of the Startup, the main product and where the magic happens.",
     tags: ["React Native", "Uniwind", "Typescript", "TailwindCss", "Expo", "Supabase", "CRUD"],
     image: ["/parkito-app.webp", "/parkito-app2.webp"],
@@ -183,6 +189,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Tavolozza",
+    group: "mac",
     description: "Italian for palette. Pick a wallpaper or a plain colour, and it makes a matching theme for my terminal and its tools. Text always keeps enough contrast to read, whatever the picture.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/tavolozza-wave.webp", "/tavolozza-plain.webp", "/tavolozza-fuji.webp"],
@@ -192,6 +199,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Timbro",
+    group: "mac",
     description: "Italian for stamp. It redraws folder and app icons in the colours of the wallpaper, and puts the old ones back whenever you like.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/timbro-wave.webp", "/timbro-fuji.webp", "/timbro-horatii.webp"],
@@ -201,6 +209,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Oblò",
+    group: "mac",
     description: "Italian for porthole. A live wallpaper that goes for a dive: just under the surface in the morning, 44 metres down at night. I can't be underwater all day, so my desktop is.",
     tags: ["Swift", "Metal", "AppKit", "macOS"],
     image: ["/oblo-9.webp", "/oblo-14.webp", "/oblo-23.webp"],
@@ -210,6 +219,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Persiana",
+    group: "mac",
     description: "Italian for shutter. It lays the light of a window across your wallpaper, and that light follows the real sun and the clouds outside.",
     tags: ["Swift", "Metal", "AppKit", "macOS"],
     image: ["/persiana-morning.webp", "/persiana-evening.webp", "/persiana-moon.webp"],
@@ -219,6 +229,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Lanterna",
+    group: "mac",
     description: "It softly dims everything on the Mac except the window you're using. Switch windows and the light moves along.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/lanterna-1.webp", "/lanterna-2.webp"],
@@ -228,6 +239,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Vetrata",
+    group: "mac",
     description: "Italian for stained-glass window. It replaces Command-Tab with large live previews, and keeps the windows of the same project together.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/vetrata-board.webp"],
@@ -237,6 +249,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Portineria",
+    group: "mac",
     description: "Italian for the doorman's desk. It shows every dev server running on the Mac, with its project and port, and opens or stops it in one click.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/portineria-panel.webp"],
@@ -246,6 +259,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Valigia",
+    group: "mac",
     description: "Italian for suitcase. It packs a Mac's apps, settings and themes into one folder and unpacks them on the next Mac. Keys and logins stay home.",
     tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
     image: ["/valigia-pack.webp", "/valigia-unpack.webp"],
@@ -255,6 +269,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Thinky",
+    group: "other",
     description: "My BSc thesis project. An interactive WebApp made for UniPD's OpenDay activities. It's built to be used strictly under guidance of a professor, and its purpose is to show students that computer science is not so hard, through a series of interactive exercises about synchronization problems.",
     tags: ["React", "TypeScript", "TailwindCSS", "Firebase", "NextJS", "Netlify", "ShadcnUI"],
     image: ["/thinky1.webp", "/thinky2.webp", "/thinky3.webp", "/thinky4.webp", "/thinky5.webp", "/thinky6.webp", "/thinky7.webp"],
@@ -264,6 +279,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "Feeldive diving center",
+    group: "other",
     description: "Modern website built for the diving center I work at. It features an e-commerce system to buy courses, and all other info about the center",
     tags: ["NextJS", "TailwindCSS", "ShadcnUI", "Stripe", "TypeScript"],
     image: ["/feeldive.webp", "/feeldive2.webp"],
@@ -273,6 +289,7 @@ export const projects: ProjectCardType[] = [
   },
   {
     title: "GitHub Profile",
+    group: "other",
     description: "Visit my GitHub profile to see more projects and code samples.",
     tags: ["GitHub", "Projects", "Code"],
     image: ["/look/github.webp"],
@@ -281,6 +298,12 @@ export const projects: ProjectCardType[] = [
   },
 ];
 
+
+export const projectGroups: { id: ProjectGroup; title: string; text: string }[] = [
+  { id: "mac", title: "A room for my Mac", text: "I kept making small apps for my Mac, and most of them are named after something in an Italian home. Pick one." },
+  { id: "parkito", title: "Parkito", text: "The startup where I work." },
+  { id: "other", title: "And the rest", text: "My thesis, a diving center, and all my code." },
+];
 
 export const offers: OfferCardType[] = [
   {

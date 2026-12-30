@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowUp, ArrowUpRight, BriefcaseBusiness, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSnow, CloudSun, LayoutGrid, Mail, Moon, Phone, Sun, UserRound, Wrench, X } from "lucide-react";
 import { BsWhatsapp } from "react-icons/bs";
 import ThemeToggle from "@/components/ThemeToggle";
-import { projects } from "@/data";
+import { projectGroups, projects } from "@/data";
 import type { Here } from "@/lib/here";
 import { useHere } from "@/lib/use-here";
 import { cn } from "@/lib/utils";
@@ -163,7 +163,7 @@ export default function Shelf() {
 
       <Card id="card-projects" title="Projects" open={open === "projects"} onClose={close} className="left-0 md:left-28">
         <ul className="max-h-[min(26rem,55svh)] overflow-y-auto">
-          {projects.map((project) => {
+          {projectGroups.flatMap((group) => projects.filter((project) => project.group === group.id)).map((project) => {
             const href = project.demoLink?.startsWith("http") ? project.demoLink : project.githubLink?.startsWith("http") ? project.githubLink : "/no";
             return (
               <li key={project.title}>

@@ -90,7 +90,7 @@ export default function ProjectCard({ image, title, description, tags, githubLin
 
       <div data-lens className="glass [--tint:rgb(22_20_18/0.42)] m-2.5 -mt-10 flex flex-1 flex-col gap-4 rounded-[1.5rem] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 translate="no" className="display text-3xl">{title}</h3>
+          <h4 translate="no" className="display text-3xl">{title}</h4>
           {wip && <WipBadge />}
         </div>
         <p className="text-[0.9375rem] leading-relaxed text-foreground">{description}</p>

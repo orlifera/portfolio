@@ -105,7 +105,8 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     text-wrap: balance;
   }
 
@@ -390,6 +391,71 @@
     translate: 0 -5px;
   }
 }
+
+/* ---------- The room ----------
+   Every thing in it is an app. The one you pick comes to life. */
+
+.room {
+  --wall: #f1d6b0;
+  --wall-low: #d98f63;
+  --floor: #8f5535;
+  --trim: #fff7e6;
+  --wood: #a8663c;
+  --wood-dark: #7c4527;
+  --sky: #9fd3ea;
+  --shade: rgb(70 35 15 / 0.22);
+
+  & .thing {
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.45s var(--e-expo), filter 0.3s;
+  }
+  & :is(.leaf, .lid, .spin, .swim, .sway, .swing, .press) { transform-box: fill-box; }
+  & .thing[data-near="true"] { filter: brightness(1.1) drop-shadow(0 0 10px rgb(255 255 255 / 0.75)); }
+  & .thing[data-on="true"] { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgb(255 255 255 / 0.9)); }
+
+  & .leaf { transition: transform 0.9s var(--e-expo); }
+  & .leaf-l { transform-origin: 0 50%; }
+  & .leaf-r { transform-origin: 100% 50%; }
+  & [data-on="true"] .leaf { transform: scaleX(0.45); }
+  & .lit { opacity: 0; transition: opacity 0.6s; }
+  & [data-on="true"] .lit { opacity: 1; }
+  & .lid { transform-origin: 50% 100%; transition: transform 0.6s var(--e-expo); }
+  & [data-on="true"] .lid { transform: translateY(-16px) rotate(-7deg); }
+}
+
+.dark .room {
+  --wall: #33485a;
+  --wall-low: #26384a;
+  --floor: #3d2a20;
+  --trim: #d9d2bd;
+  --wood: #7d4b2e;
+  --wood-dark: #54301d;
+  --sky: #16233f;
+  --shade: rgb(0 0 0 / 0.3);
+}
+
+.room .night, .dark .room .day { display: none; }
+.dark .room .night { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .room [data-on="true"] .spin { transform-origin: 50% 50%; animation: room-spin 2.4s linear infinite; }
+  .room [data-on="true"] .swim { animation: room-swim 5s ease-in-out infinite alternate; }
+  .room [data-on="true"] .sway { transform-origin: 50% 100%; animation: room-sway 2.4s ease-in-out infinite; }
+  .room [data-on="true"] .swing { transform-origin: 50% 0; animation: room-sway 3s ease-in-out infinite; }
+  .room [data-on="true"] .press { animation: room-press 1.6s var(--e-expo) infinite; }
+  .room-card { animation: card-in 0.45s var(--e-expo); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room .thing, .room .thing * { transition: none; }
+}
+
+@keyframes room-spin { to { transform: rotate(360deg); } }
+@keyframes room-swim { from { transform: translateX(-28px); } to { transform: translateX(34px); } }
+@keyframes room-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes room-press { 0%, 55%, 100% { transform: none; } 25% { transform: translateY(-16px); } }
 
 /* A log marker pings once when its entry is reached. */
 .log-marker[data-logged="true"]::after {

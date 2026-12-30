@@ -35,7 +35,11 @@ export type ProjectCardType = {
   /** The screenshots are portrait phone screens: show two side by side. */
   phones?: boolean;
   wip: boolean;
+  group: ProjectGroup;
 };
+
+/** The Mac apps live in the room, see Room.tsx. */
+export type ProjectGroup = "mac" | "parkito" | "other";
 
 export type SkillPillType = {
   node?: JSX.Element | null;
