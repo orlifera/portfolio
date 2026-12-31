@@ -31,3 +31,7 @@ The last section asks Spotify what is playing, through `/api/listening`. It need
 - `SPOTIFY_REFRESH_TOKEN`: written to `.env.local` by `node scripts/spotify-connect.mjs`, which signs in once.
 
 Spotify ends the sign-in after 180 days: run the script again then and update the variable on Netlify. Without the variables the turntable is simply off. While developing, `/?demo=playing` (or `paused`, `last`, `off`) shows a state without an account.
+
+## License
+
+[MIT](LICENSE).
