@@ -393,22 +393,14 @@
 }
 
 /* ---------- The room ----------
-   A rendered picture. Every thing in it is an app, and each app has its own picture. */
+   Drawn live. Every thing in it is an app: see components/room/scene.ts. */
 
 .room {
   background: #a5825f;
 
-  & img { transition: opacity 0.7s ease; }
-
-  & .thing {
+  /* The name of the thing in reach. scene.ts moves it and turns it on. */
+  & .room-label {
     position: absolute;
-    cursor: pointer;
-  }
-  /* The name of the thing you point at. */
-  & .thing span {
-    position: absolute;
-    left: 50%;
-    top: 50%;
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
     background: rgb(20 16 12 / 0.78);
@@ -418,10 +410,20 @@
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    transform: translate(-50%, -30%);
-    transition: opacity 0.2s, transform 0.3s var(--e-expo);
+    transition: opacity 0.2s;
   }
-  & .thing[data-near="true"] span { opacity: 1; transform: translate(-50%, -50%); }
+  & .room-label[data-on="true"] { opacity: 1; }
+  &[data-walking="true"] .room-label { font-size: 1rem; }
+
+  & kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.05em 0.4em;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 0.4em;
+    font: 600 0.85em var(--font-geist-mono), monospace;
+    text-align: center;
+  }
 }
 
 .dark .room { background: #4a2f1c; }
@@ -431,7 +433,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room img, .room .thing span { transition: none; }
+  .room .room-label { transition: none; }
 }
 
 /* A log marker pings once when its entry is reached. */
@@ -554,4 +556,11 @@
   .log-marker::after {
     display: none;
   }
+}
+
+/* The tonearm of the turntable casts a longer shadow while it is lifted. */
+.arm {
+  filter: drop-shadow(
+    calc(3px + var(--lift, 0) * 0.5px) calc(5px + var(--lift, 0) * 1px) calc(2px + var(--lift, 0) * 0.25px) rgb(0 0 0 / 0.38)
+  );
 }

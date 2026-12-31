@@ -1,0 +1,4 @@
+The models (public/room/models), the surfaces (public/room/tex) and the sky (sky.hdr) are from Poly Haven, https://polyhaven.com, under CC0.
+Models: ClassicConsole_01, Lantern_01, book_encyclopedia_set_01, fancy_picture_frame_01, mid_century_lounge_chair, modern_wooden_cabinet, potted_plant_02, potted_plant_04, vintage_suitcase, wine_bottles_01, wooden_crate_02.
+Surfaces: herringbone_parquet, beige_wall_001, white_plaster_02, oak_veneer_01, wood_table_001, quatrefoil_jacquard_fabric.
+Sky: kloofendal_48d_partly_cloudy_puresky.

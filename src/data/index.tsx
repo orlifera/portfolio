@@ -268,6 +268,26 @@ export const projects: ProjectCardType[] = [
     wip: false,
   },
   {
+    title: "Citofono",
+    group: "mac",
+    description: "Italian for intercom. A notch on the side of the Mac's screen for Claude Code: a ring that fills with the week's usage, and a mark when a session asks me something. Under the pointer it opens into the list of sessions.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    image: ["/citofono-open.webp", "/citofono-closed.webp", "/citofono-quiet.webp"],
+    githubLink: "https://github.com/orlifera/citofono",
+    demoLink: "https://citofono-app.netlify.app",
+    wip: false,
+  },
+  {
+    title: "Cantina",
+    group: "mac",
+    description: "Italian for the cellar. It lists the build leftovers of old projects, like node_modules and Xcode build folders, under the folders I add, and moves the ones I tick to the Trash.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    image: ["/cantina-panel.webp"],
+    githubLink: "https://github.com/orlifera/cantina",
+    demoLink: "https://cantina-mac.netlify.app",
+    wip: false,
+  },
+  {
     title: "Thinky",
     group: "other",
     description: "My BSc thesis project. An interactive WebApp made for UniPD's OpenDay activities. It's built to be used strictly under guidance of a professor, and its purpose is to show students that computer science is not so hard, through a series of interactive exercises about synchronization problems.",
@@ -300,7 +320,7 @@ export const projects: ProjectCardType[] = [
 
 
 export const projectGroups: { id: ProjectGroup; title: string; text: string }[] = [
-  { id: "mac", title: "A room for my Mac", text: "I kept making small apps for my Mac, and most of them are named after something in an Italian home. All of them now run on Windows too, still in beta. Pick one." },
+  { id: "mac", title: "A room for my Mac", text: "I kept making small apps for my Mac, and most of them are named after something in an Italian home. Most of them now run on Windows too, still in beta. Pick one, or step inside and walk around." },
   { id: "parkito", title: "Parkito", text: "The startup where I work." },
   { id: "other", title: "And the rest", text: "My thesis, a diving center, and all my code." },
 ];

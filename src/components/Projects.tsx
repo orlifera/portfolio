@@ -26,7 +26,7 @@ export default async function Projects() {
                 <p className='mt-2 max-w-[60ch] text-muted-foreground'>{text}</p>
               </Reveal>
 
-              {id === 'mac' ? <Reveal><Room projects={group} /></Reveal> : (
+              {id === 'mac' ? <Room projects={group} /> : (
                 <ul className='grid gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3'>
                   {group.map((project, index) => (
                     <Reveal
