@@ -13,7 +13,9 @@ import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 
 const FILE = ".env.local";
-const REDIRECT = "http://127.0.0.1:8888/callback";
+// An app made before 2025 may have another address registered: pass it as the first argument.
+const REDIRECT = process.argv[2] ?? "http://127.0.0.1:8888/callback";
+const HERE = new URL(REDIRECT);
 const SCOPES = "user-read-currently-playing user-read-playback-state user-read-recently-played";
 
 const text = existsSync(FILE) ? readFileSync(FILE, "utf8") : "";
@@ -32,7 +34,7 @@ const login = `https://accounts.spotify.com/authorize?${new URLSearchParams({
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, REDIRECT);
-  if (url.pathname !== "/callback") return response.writeHead(404).end();
+  if (url.pathname !== HERE.pathname) return response.writeHead(404).end();
   const say = (message, code = 0) => {
     response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" }).end(message);
     console.log(message);
@@ -60,7 +62,7 @@ const server = createServer(async (request, response) => {
   say(`Signed in. SPOTIFY_REFRESH_TOKEN is in ${FILE}. You can close this tab.`);
 });
 
-server.listen(8888, "127.0.0.1", () => {
+server.listen(Number(HERE.port), HERE.hostname, () => {
   console.log(`Opening Spotify. If nothing opens, go to:\n${login}`);
   execFile("open", [login], () => {});
 });
