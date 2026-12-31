@@ -761,7 +761,7 @@ export async function createRoom(canvas: HTMLCanvasElement, options: RoomOptions
     if (!thing) return;
     for (const material of thing.materials) {
       material.emissive.set(on ? 0xffb45e : 0x000000);
-      material.emissiveIntensity = on ? 0.22 : 0;
+      material.emissiveIntensity = on ? 0.08 : 0;
     }
     dirty = true;
   }
@@ -949,7 +949,7 @@ export async function createRoom(canvas: HTMLCanvasElement, options: RoomOptions
       }
     }
 
-    const wanted = things.has(chosen) ? (night ? 9 : 16) : 0;
+    const wanted = things.has(chosen) ? (night ? 5 : 6) : 0;
     if (Math.abs(spot.intensity - wanted) > 0.05) {
       spot.intensity = options.still ? wanted : ease(spot.intensity, wanted, 4, elapsed);
       dirty = true;
