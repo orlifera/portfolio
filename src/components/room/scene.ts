@@ -178,7 +178,8 @@ const sea = () =>
 
 export async function createRoom(canvas: HTMLCanvasElement, options: RoomOptions): Promise<RoomApi> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // A phone draws fewer pixels: it is the same room, and it stays smooth.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -776,13 +777,18 @@ export async function createRoom(canvas: HTMLCanvasElement, options: RoomOptions
   }
 
   function find() {
-    if (mode === "walk" && !free) ray.setFromCamera(new THREE.Vector2(0, 0), camera);
-    else if (pointer.x > 1) return setNear(null);
-    else ray.setFromCamera(pointer, camera);
     ray.far = mode === "walk" ? REACH : 20;
-    const [hit] = ray.intersectObjects(targets, true);
-    setNear((hit?.object.userData.title as string | undefined) ?? null);
+    const under = (at: THREE.Vector2) => {
+      ray.setFromCamera(at, camera);
+      return (ray.intersectObjects(targets, true)[0]?.object.userData.title as string | undefined) ?? null;
+    };
+    if (mode === "walk" && !free) return setNear(under(MIDDLE));
+    // Under the pointer or the finger. In the room, a keyboard has neither: then it is what is straight ahead.
+    const pointed = pointer.x > 1 ? null : under(pointer);
+    setNear(pointed ?? (mode === "walk" ? under(MIDDLE) : null));
   }
+
+  const MIDDLE = new THREE.Vector2(0, 0);
 
   function operate(title: string) {
     const thing = things.get(title);

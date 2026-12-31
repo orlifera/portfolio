@@ -396,7 +396,8 @@
    Drawn live. Every thing in it is an app: see components/room/scene.ts. */
 
 .room {
-  background: #a5825f;
+  /* A picture of the room, until the room itself is drawn over it. */
+  background: #a5825f url(/room/poster-day.webp) center / cover;
 
   /* The name of the thing in reach. scene.ts moves it and turns it on. */
   & .room-label {
@@ -426,7 +427,7 @@
   }
 }
 
-.dark .room { background: #4a2f1c; }
+.dark .room { background: #4a2f1c url(/room/poster-night.webp) center / cover; }
 
 @media (prefers-reduced-motion: no-preference) {
   .room-card { animation: card-in 0.45s var(--e-expo); }

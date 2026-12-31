@@ -28,7 +28,7 @@ function Stick({ onMove }: { onMove: (x: number, y: number) => void }) {
   return (
     <div
       aria-hidden
-      className="glass absolute bottom-6 left-6 size-28 touch-none rounded-full pointer-fine:hidden"
+      className="glass absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-[max(1.5rem,env(safe-area-inset-left))] size-28 touch-none rounded-full pointer-fine:hidden"
       onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); move(event) }}
       onPointerMove={move}
       onPointerUp={stop}
@@ -50,7 +50,8 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
   const [chosen, setChosen] = useState(projects[0].title)
   const [near, setNear] = useState<string | null>(null)
   const [mode, setMode] = useState<Mode>('look')
-  const [room, setRoom] = useState<'waiting' | 'ready' | 'failed'>('waiting')
+  // asleep: on a phone, or where the visitor asked to save data, the room is fetched only when asked for.
+  const [room, setRoom] = useState<'waiting' | 'asleep' | 'ready' | 'failed'>('waiting')
   const [locked, setLocked] = useState(false)
   // In the room, the card of the thing that was used.
   const [sheet, setSheet] = useState(false)
@@ -65,6 +66,7 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
   const enter = useRef<HTMLButtonElement>(null)
   const first = useRef<HTMLButtonElement>(null)
   const api = useRef<RoomApi | null>(null)
+  const open = useRef<() => void>(() => {})
   const now = useRef({ mode, night: resolvedTheme === 'dark' })
   const project = projects.find(({ title }) => title === chosen) ?? projects[0]
 
@@ -77,9 +79,10 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
     const el = stage.current
     if (!el) return
     let gone = false, started = false
-    const coming = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || started) return
+    const build = () => {
+      if (started) return
       started = true
+      setRoom('waiting')
       import('@/components/room/scene')
         .then(({ createRoom }) => {
           if (gone || !canvas.current || !label.current) return
@@ -105,6 +108,13 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
           setRoom('ready')
         })
         .catch(() => { if (!gone) setRoom('failed') })
+    }
+    open.current = build
+    const coming = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || started) return
+      const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+      if (saving || window.matchMedia('(pointer: coarse)').matches) setRoom('asleep')
+      else build()
     }, { rootMargin: '500px 0px' })
     const showing = new IntersectionObserver(([entry]) => api.current?.setActive(entry.isIntersecting || now.current.mode === 'walk'))
     coming.observe(el)
@@ -147,6 +157,17 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
   useEffect(() => {
     if (mode !== 'walk') return
     const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Tab') {
+        // The page behind is out of reach while the room fills the screen.
+        const el = stage.current
+        if (!el) return
+        const stops = [...el.querySelectorAll<HTMLElement>('button, a[href]')].filter((stop) => stop.offsetParent)
+        const at = stops.indexOf(document.activeElement as HTMLElement)
+        const to = event.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at < 0 || at === stops.length - 1 ? 0 : at + 1)
+        event.preventDefault()
+        ;(stops[to] ?? el).focus()
+        return
+      }
       if (event.key !== 'Escape' || document.pointerLockElement) return
       if (sheet) setSheet(false)
       else leave()
@@ -158,7 +179,8 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
   const menu = mode === 'walk' && !sheet && !locked && !free
   useEffect(() => {
     if (menu || sheet) first.current?.focus()
-  }, [menu, sheet])
+    else if (mode === 'walk') stage.current?.focus()
+  }, [menu, sheet, mode])
 
   const onKeyDown = (event: KeyboardEvent) => {
     const at = projects.indexOf(project), last = projects.length - 1
@@ -182,18 +204,39 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
             aria-modal={walking || undefined}
             aria-label={walking ? 'The room' : undefined}
             data-walking={walking}
+            tabIndex={-1}
             className={cn(
-              'room overflow-hidden',
+              'room overflow-hidden outline-none',
               walking ? 'fixed inset-0 z-[60]' : 'relative size-full rounded-[1.25rem] shadow-[0_24px_60px_-28px_rgb(0_0_0/0.65)] sm:rounded-[2rem]'
             )}
           >
-            <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full touch-none outline-none" />
+            <canvas
+              ref={canvas}
+              role="img"
+              aria-label="A room with one thing in it for each Mac app. The list of names below it opens the same apps."
+              className={cn('absolute inset-0 size-full touch-none outline-none', room !== 'ready' && 'invisible')}
+            />
             <span ref={label} aria-hidden translate="no" className="room-label" />
 
-            {room !== 'ready' && (
-              <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/90">
-                {room === 'waiting' ? 'Opening the room…' : 'This browser cannot draw the room. Every app in it is in the list below.'}
-              </p>
+            <p className="sr-only" aria-live="polite">
+              {walking && !sheet && near ? `${near}. Press E, or tap it, to open it.` : ''}
+            </p>
+
+            {(room === 'waiting' || room === 'failed') && (
+              <div className="absolute inset-0 flex items-center justify-center p-6">
+                <p role="status" className="glass rounded-full px-5 py-2.5 text-center">
+                  {room === 'waiting' ? 'Opening the room…' : 'This browser cannot draw the room. Every app in it is in the list below.'}
+                </p>
+              </div>
+            )}
+
+            {room === 'asleep' && (
+              <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 p-4">
+                <Button size="lg" onClick={() => open.current()} className="glass border-0 bg-(--tint) text-white hover:bg-(--tint)">
+                  <DoorOpen aria-hidden /> Open the room
+                </Button>
+                <p className="glass rounded-full px-3 py-1 text-sm">A 3D room, about 8 MB</p>
+              </div>
             )}
 
             {room === 'ready' && !walking && (
@@ -205,13 +248,16 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
             {walking && !sheet && (locked || free) && (
               <>
                 {locked && <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 -translate-1/2 rounded-full bg-white/90 shadow-[0_0_0_2px_rgb(0_0_0/0.35)]" />}
-                <p className="glass pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full px-4 py-2 text-sm pointer-coarse:hidden">
+                <p className="glass pointer-events-none absolute bottom-6 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-full px-4 py-2 text-center text-sm pointer-coarse:hidden">
                   {locked
                     ? <><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk · mouse to look · <kbd>E</kbd> or click to use · <kbd>Esc</kbd> for the menu</>
-                    : <><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk · drag to look · click a thing to use it · <kbd>Esc</kbd> to leave</>}
+                    : <><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows to walk · drag to look · <kbd>E</kbd> or click to use · <kbd>Esc</kbd> to leave</>}
+                </p>
+                <p className="glass pointer-events-none absolute left-1/2 top-[max(1rem,env(safe-area-inset-top))] w-max max-w-[calc(100%-8rem)] -translate-x-1/2 rounded-full px-4 py-2 text-center text-sm pointer-fine:hidden">
+                  Stick to walk · drag to look · tap a thing
                 </p>
                 <Stick onMove={(x, y) => api.current?.stick(x, y)} />
-                <Button onClick={leave} size="lg" className={cn('glass absolute right-4 top-4 border-0 bg-(--tint) text-white hover:bg-(--tint)', locked && 'hidden')}>
+                <Button onClick={leave} size="lg" className={cn('glass absolute right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] border-0 bg-(--tint) text-white hover:bg-(--tint)', locked && 'hidden')}>
                   <X aria-hidden /> Leave
                 </Button>
               </>
@@ -220,7 +266,7 @@ export default function Room({ projects }: { projects: ProjectCardType[] }) {
             {menu && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/35 p-4">
                 <div className="glass w-full max-w-md rounded-[2rem] p-6 text-center sm:p-8">
-                  <h4 className="display text-3xl">You are in the room</h4>
+                  <h4 id="room-menu" className="display text-3xl">You are in the room</h4>
                   <p className="mt-3 text-muted-foreground">
                     Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrows and look around with the mouse.
                     Go up to a thing and press <kbd>E</kbd>, or click it, to use it and see its app.

@@ -47,7 +47,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
             type="button"
             onClick={toggle}
             className={className}
-            aria-label={mounted ? `Switch to ${next} mode` : "Switch between light and dark"}
+            aria-label={mounted ? `${isDark ? "Dark" : "Light"} mode is on. Switch to ${next} mode` : "Switch between light and dark"}
         >
             {isDark ? <Moon aria-hidden className="size-5" /> : <Sun aria-hidden className="size-5" />}
             <small>{isDark ? "Dark" : "Light"}</small>

@@ -278,9 +278,12 @@ export const LogoLoop = React.memo<LogoLoopProps>(
               scaleOnHover &&
               'transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:scale-120'
             )}
-            aria-hidden={!!(item).href && !(item).ariaLabel}
+            // The link names it; without a link, its title does.
+            role={(item).href ? undefined : 'img'}
+            aria-label={(item).href ? undefined : ((item).ariaLabel ?? (item).title)}
+            aria-hidden={(item).href ? true : undefined}
           >
-            {(item).node}
+            <span aria-hidden className="contents">{(item).node}</span>
           </span>
         ) : (
           <Image
@@ -350,6 +353,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             key={`copy-${copyIndex}`}
             role="list"
             aria-hidden={copyIndex > 0}
+            inert={copyIndex > 0}
             ref={copyIndex === 0 ? seqRef : undefined}
           >
             {logos.map((item, itemIndex) => renderLogoItem(item, `${copyIndex}-${itemIndex}`))}
