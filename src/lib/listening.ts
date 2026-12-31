@@ -34,9 +34,17 @@ async function blobs() {
   return getStore({ name: "spotify", consistency: "strong" });
 }
 
+/** The store must never hold the answer back: after a moment, go on without it. */
+function soon<T>(work: Promise<T>): Promise<T> {
+  return Promise.race([
+    work,
+    new Promise<T>((_, refuse) => setTimeout(() => refuse(new Error("The token store did not answer")), 2500)),
+  ]);
+}
+
 async function loadTokens(): Promise<Tokens | null> {
   try {
-    return (await (await blobs()).get("tokens", { type: "json" })) as Tokens | null;
+    return (await soon(blobs().then((store) => store.get("tokens", { type: "json" })))) as Tokens | null;
   } catch {
     // Not on Netlify.
   }
@@ -49,7 +57,7 @@ async function loadTokens(): Promise<Tokens | null> {
 
 async function saveTokens(value: Tokens) {
   try {
-    await (await blobs()).setJSON("tokens", value);
+    await soon(blobs().then((store) => store.setJSON("tokens", value)));
     return;
   } catch {
     // Not on Netlify.
